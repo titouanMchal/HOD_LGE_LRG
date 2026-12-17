@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+slurm-*.out
+.ipynb_checkpoints/
+*.png
+*.npz

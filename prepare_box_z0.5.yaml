@@ -1,0 +1,17 @@
+# Preparation of the z = 0.5 subsamples (halos + particles) of the 2000 Mpc/h box for AbacusHOD.
+# Already done: copy_box.sh copies the result. Use this file as an example for another box or snapshot:
+#     python -m abacusnbody.hod.prepare_sim --path2config prepare_box_z0.5.yaml      (one compute node, about 1 h 20)
+sim_params:
+  sim_name: AbacusSummit_base_c000_ph000
+  sim_dir: /global/cfs/cdirs/desi/cosmosim/Abacus/
+  subsample_dir: /path/to/your/subsamples/     # to change
+  z_mock: 0.5
+  cleaned_halos: True
+HOD_params:
+  tracer_flags: {LRG: True, ELG: True, QSO: False}     # ELG: True -> multi-tracer files, down to lower halo masses
+  want_ranks: True
+  want_AB: True
+  want_shear: False
+prepare_sim:
+  Nparallel_load: 6
+  Nthread_per_load: auto

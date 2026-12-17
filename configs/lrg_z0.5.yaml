@@ -1,0 +1,27 @@
+# Step 1: LRG auto-correlation, 0.4 < z < 0.6
+tracer: LRG
+zbin: 0.4-0.6
+zsnap: 0.5   # AbacusSummit snapshot
+slot: LRG   # AbacusHOD slot of the fitted tracer
+fixed_lrg: null
+use_cross: false   # true: fit the auto- and the cross-correlation together
+
+# Measurements and box noise (readable by the desi group at NERSC)
+data_dir: /global/cfs/cdirs/desi/users/titouan/these/hod/inputs_HOD_LGE_LRG
+box_cov: /global/cfs/cdirs/desi/users/titouan/these/hod/inputs_HOD_LGE_LRG/box_covariance_LRG_z0.5.npz
+box_cov_lrg: null
+
+# Simulation box. First copy it to $SCRATCH: bash copy_box.sh 0.5
+sim:
+  sim_name: AbacusSummit_base_c000_ph000
+  sim_dir: /global/cfs/cdirs/desi/cosmosim/Abacus/
+  subsample_dir: $SCRATCH/subsamples/
+
+# dynesty
+nlive: 300
+dlogz: 0.5
+seed: 42
+
+# One node = 128 cores and 512 GB. Each process has its own copy of the box (about 40 GB).
+nworkers: 6
+nthread: 21

@@ -1,0 +1,26 @@
+# Quick test of the whole chain: joint fit (auto + cross) in ONE small box of 500 Mpc/h, about 15 minutes on one node.
+# The volume is 64 times smaller than in the real fits: the result has no scientific meaning.
+tracer: LGE
+zbin: 0.6-0.8
+zsnap: 0.8   # AbacusSummit snapshot
+slot: QSO   # AbacusHOD slot of the fitted tracer
+fixed_lrg: /global/cfs/cdirs/desi/users/titouan/these/hod/lrg_z0.6-0.8_v2/fit_result.npz
+use_cross: true   # true: fit the auto- and the cross-correlation together
+
+# Measurements and box noise (readable by the desi group at NERSC)
+data_dir: /global/cfs/cdirs/desi/users/titouan/these/hod/inputs_HOD_LGE_LRG
+box_cov: /global/cfs/cdirs/desi/users/titouan/these/hod/inputs_HOD_LGE_LRG/box_covariance_LGE_z0.8.npz
+box_cov_lrg: /global/cfs/cdirs/desi/users/titouan/these/hod/inputs_HOD_LGE_LRG/box_covariance_LRG_z0.8.npz
+
+sim:
+  sim_name: AbacusSummit_small_c000_ph3000
+  sim_dir: /global/cfs/cdirs/desi/cosmosim/Abacus/small/
+  subsample_dir: /global/cfs/cdirs/desi/users/sihany/summit_subsamples_cleaned_small/
+
+# dynesty
+nlive: 100
+dlogz: 0.5
+seed: 42
+
+nworkers: 16
+nthread: 8
